@@ -1,0 +1,22 @@
+{
+  "name": "solanahack",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.8.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter app dev",
+    "build": "pnpm --filter app build",
+    "typecheck": "pnpm -r --workspace-concurrency=1 typecheck",
+    "lint": "pnpm -r --workspace-concurrency=1 lint",
+    "anchor:build": "cd anchor && anchor build",
+    "anchor:test": "cd anchor && anchor test --validator legacy",
+    "anchor:deploy:devnet": "cd anchor && anchor deploy --provider.cluster devnet",
+    "sync-idl": "node scripts/sync-idl.mjs",
+    "verifier:dev": "pnpm --filter verifier dev",
+    "verifier:test": "pnpm --filter verifier test",
+    "e2e:local": "bash scripts/e2e-local.sh"
+  }
+}
