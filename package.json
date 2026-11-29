@@ -15,8 +15,16 @@
     "anchor:test": "cd anchor && anchor test --validator legacy",
     "anchor:deploy:devnet": "cd anchor && anchor deploy --provider.cluster devnet",
     "sync-idl": "node scripts/sync-idl.mjs",
-    "verifier:dev": "pnpm --filter verifier dev",
-    "verifier:test": "pnpm --filter verifier test",
-    "e2e:local": "bash scripts/e2e-local.sh"
+    "e2e:local": "bash scripts/e2e-local.sh",
+    "e2e:devnet": "cd app && pnpm exec tsx ../scripts/e2e-devnet.ts",
+    "dev:api": "pnpm --filter app dev:api",
+    "test:api": "pnpm --filter app test:api",
+    "admin": "cd app && pnpm exec tsx ../scripts/devnet-admin.ts",
+    "chip-keys": "cd app && pnpm exec tsx ../scripts/chip-keys.ts"
+  },
+  "pnpm": {
+    "overrides": {
+      "rpc-websockets>uuid": "11.1.0"
+    }
   }
 }

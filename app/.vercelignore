@@ -1,0 +1,4 @@
+# never upload local dev signing keys or env files
+.keys
+.env*
+!.env.example

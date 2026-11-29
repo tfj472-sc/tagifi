@@ -1,19 +1,17 @@
 import { createContext, useContext } from 'react'
-import type { CampaignView, ClaimView, OutletView } from '../lib/model'
-import type { CoolerProgram } from '../lib/program'
+import type { ConfigView, IssuerView, ItemView, RecordView, SaleView } from '../lib/model'
+import type { HalisiProgram } from '../lib/program'
 
 export interface DataState {
-  program: CoolerProgram // wallet-backed when connected, read-only otherwise
-  campaigns: CampaignView[]
-  outlets: OutletView[]
-  claims: ClaimView[]
+  program: HalisiProgram
+  config: ConfigView | null
+  items: ItemView[]
+  issuers: IssuerView[]
+  records: RecordView[]
+  sales: SaleView[]
   loaded: boolean
-  loading: boolean
   error: string | null
-  refresh: () => Promise<void>
-  selectedKey: string | null
-  setSelectedKey: (k: string) => void
-  selected: CampaignView | null
+  refresh: () => void
 }
 
 export const DataContext = createContext<DataState | null>(null)

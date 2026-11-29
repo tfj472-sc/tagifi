@@ -11,7 +11,7 @@ export function AddrLink({ address, n = 4 }: { address: string; n?: number }) {
 
 export function TxLink({ signature, label = 'View transaction' }: { signature: string; label?: string }) {
   return (
-    <Link href={explorerTxUrl(signature)} target="_blank" rel="noreferrer">
+    <Link href={explorerTxUrl(signature)} target="_blank" rel="noreferrer" color="inherit" sx={{ fontWeight: 700 }}>
       {label}
     </Link>
   )

@@ -1,0 +1,11 @@
+# TagiFi Solana RPC proxy: hides the Helius API key from browsers. Deploy: cd rpc-proxy && pnpm dlx wrangler deploy
+# Secret (never commit): HELIUS_API_KEY  -> Cloudflare dashboard > Workers & Pages > tagifi-rpc > Settings > Variables
+name = "tagifi-rpc"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+HELIUS_NETWORK = "devnet"
+CORS_ALLOW_ORIGINS = "https://halisi-five.vercel.app,http://localhost:5199"
+ALLOW_NO_ORIGIN = "0"

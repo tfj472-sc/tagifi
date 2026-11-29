@@ -7,10 +7,10 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-coolerpact = "6wrggccGbiCrdRV96UY1xZzkK2sYuUeVt1nN9Y6Eg37k"
+halisi = "BVyxdfudxxTNo5CWQPpDuoWPfcN2Zwu1Y4WFuPWjXCUq"
 
 [programs.localnet]
-coolerpact = "6wrggccGbiCrdRV96UY1xZzkK2sYuUeVt1nN9Y6Eg37k"
+halisi = "BVyxdfudxxTNo5CWQPpDuoWPfcN2Zwu1Y4WFuPWjXCUq"
 
 [provider]
 cluster = "localnet"
@@ -20,3 +20,16 @@ wallet = "~/.config/solana/id.json"
 test = "pnpm run ts-mocha -p ./tsconfig.json -t 1000000 \"tests/**/*.ts\""
 
 [hooks]
+
+[test]
+# Deploy as an upgradeable program with the provider wallet as upgrade authority: init_config
+# requires the upgrade authority's signature.
+upgradeable = true
+
+[test.validator]
+# Keep the gossip and dynamic ports away from the validator's default range start (8000) and from
+# scripts/sandbox-local.sh (8000, 8011, 8300-8400, 8999-9000, 9911), so `pnpm anchor:test` can run
+# beside the sandbox. RPC stays on the default 8899 (websocket 8900), faucet on 9900.
+bind_address = "127.0.0.1"
+gossip_port = 8410
+dynamic_port_range = "8420-8520"

@@ -1,0 +1,25 @@
+[package]
+name = "halisi"
+version = "0.1.0"
+description = "Halisi: NFC-chip backed proof of genuine ownership, stolen flags and USDC / M-Pesa resale"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "halisi"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+anchor-debug = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "1.2.2", features = ["init-if-needed"] }
+anchor-spl = "1.2.2"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

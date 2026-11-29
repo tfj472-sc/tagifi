@@ -1,0 +1,16 @@
+# Upload only what the app build needs (project Root Directory = app; the pnpm workspace root stays here)
+node_modules
+**/node_modules
+anchor/target
+anchor/.anchor
+anchor/test-ledger
+app/dist
+.claude
+.vscode
+docs
+# never upload signing keys or env files
+.keys
+**/.keys
+.env*
+**/.env*
+!**/.env.example

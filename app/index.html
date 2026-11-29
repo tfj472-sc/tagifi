@@ -2,9 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CoolerPact</title>
+    <meta name="description" content="TagiFi: scan an item's NFC chip to check it is genuine, then buy it in person and pay in USDC from your wallet. Ownership moves on Solana." />
+    <!-- installable web app (Android: "Install app"; iPhone: Share > Add to Home Screen) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- page background per OS mode; ThemeModeProvider rewrites both to the mode picked in the header toggle -->
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0b16" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5fc" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TagiFi" />
+    <!-- chip URLs (picc/cmac) must not leak to other sites through Referer -->
+    <meta name="referrer" content="no-referrer" />
+    <!-- EB Garamond, the app's typeface (theme.ts FONT) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+    />
+    <title>TagiFi</title>
   </head>
   <body>
     <div id="root"></div>

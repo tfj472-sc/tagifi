@@ -1,0 +1,73 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.ts": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/sim/chips",
+      "destination": "/api/sim?op=chips"
+    },
+    {
+      "source": "/api/sim/tap",
+      "destination": "/api/sim?op=tap"
+    },
+    {
+      "source": "/api/static/sign",
+      "destination": "/api/sim?op=static-sign"
+    },
+    {
+      "source": "/api/mpesa/stk",
+      "destination": "/api/mpesa?op=stk"
+    },
+    {
+      "source": "/api/mpesa/status",
+      "destination": "/api/mpesa?op=status"
+    },
+    {
+      "source": "/api/mpesa/callback",
+      "destination": "/api/mpesa?op=callback"
+    },
+    {
+      "source": "/api/pay/stk-result",
+      "destination": "/api/mpesa?op=callback"
+    },
+    {
+      "source": "/api/mpesa/payout-result",
+      "destination": "/api/mpesa?op=payout-result"
+    },
+    {
+      "source": "/t",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "script-src 'self' https://challenges.cloudflare.com https://hcaptcha.com https://*.hcaptcha.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self' blob:; frame-ancestors 'none'"
+        }
+      ]
+    }
+  ]
+}

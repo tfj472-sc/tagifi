@@ -4,71 +4,80 @@ import { useAnchorWallet, useConnection } from '@solana/wallet-adapter-react'
 import { DataContext } from '../hooks/useData'
 import type { DataState } from '../hooks/useData'
 import { makeProgram } from '../lib/program'
-import { toCampaign, toClaim, toOutlet } from '../lib/model'
-import type { CampaignView, ClaimView, OutletView } from '../lib/model'
-import { lsGet, lsSet } from '../lib/store'
+import { configPda } from '../lib/pdas'
+import { toConfig, toIssuer, toItem, toRecord, toSale } from '../lib/model'
+import type { ConfigView, IssuerView, ItemView, RecordView, SaleView } from '../lib/model'
 
-const POLL_MS = 5_000
+// The public devnet RPC rate-limits per IP and web3.js retries every 429 itself, so polls must never
+// overlap: one poll at a time, slower while failing, and none while the tab is hidden.
+const POLL_MS = 10_000
+const MAX_BACKOFF_MS = 60_000
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const { connection } = useConnection()
   const wallet = useAnchorWallet()
   const program = useMemo(() => makeProgram(connection, wallet), [connection, wallet])
-  const [campaigns, setCampaigns] = useState<CampaignView[]>([])
-  const [outlets, setOutlets] = useState<OutletView[]>([])
-  const [claims, setClaims] = useState<ClaimView[]>([])
+  const [config, setConfig] = useState<ConfigView | null>(null)
+  const [items, setItems] = useState<ItemView[]>([])
+  const [issuers, setIssuers] = useState<IssuerView[]>([])
+  const [records, setRecords] = useState<RecordView[]>([])
+  const [sales, setSales] = useState<SaleView[]>([])
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [selectedKey, setSelectedKeyState] = useState<string | null>(() => lsGet('cp.campaign'))
-
   const [tick, setTick] = useState(0)
-  const refresh = useCallback(async () => setTick((t) => t + 1), [])
+  const refresh = useCallback(() => setTick((t) => t + 1), [])
 
   useEffect(() => {
     let alive = true
+    let running = false
+    let timer: number | undefined
+    let delay = POLL_MS
     const load = async () => {
       try {
-        const [c, o, cl] = await Promise.all([program.account.campaign.all(), program.account.outlet.all(), program.account.claim.all()])
+        const [c, it, is, rc, sl] = await Promise.all([
+          program.account.config.fetchNullable(configPda()),
+          program.account.item.all(),
+          program.account.issuer.all(),
+          program.account.transferRecord.all(),
+          program.account.sale.all(),
+        ])
         if (!alive) return
-        setCampaigns(c.map((x) => toCampaign(x.publicKey, x.account)).sort((a, b) => Number(b.campaignId - a.campaignId)))
-        setOutlets(o.map((x) => toOutlet(x.publicKey, x.account)))
-        setClaims(cl.map((x) => toClaim(x.publicKey, x.account)).sort((a, b) => a.period - b.period))
+        setConfig(c ? toConfig(c) : null)
+        setItems(it.map((x) => toItem(x.publicKey, x.account)).sort((a, b) => b.registeredTs - a.registeredTs))
+        setIssuers(is.map((x) => toIssuer(x.publicKey, x.account)))
+        setRecords(rc.map((x) => toRecord(x.publicKey, x.account)).sort((a, b) => b.ts - a.ts || b.index - a.index))
+        setSales(sl.map((x) => toSale(x.publicKey, x.account)))
         setError(null)
         setLoaded(true)
+        delay = POLL_MS
       } catch (e) {
         if (alive) setError(e instanceof Error ? e.message : String(e))
+        delay = Math.min(delay * 2, MAX_BACKOFF_MS)
       }
     }
-    void load()
-    const id = setInterval(() => void load(), POLL_MS)
+    // Self-scheduling loop: the next poll is armed only after the current one settles.
+    const loop = async () => {
+      window.clearTimeout(timer)
+      if (!alive || running) return
+      if (document.visibilityState !== 'hidden') {
+        running = true
+        await load()
+        running = false
+      }
+      if (alive) timer = window.setTimeout(() => void loop(), delay)
+    }
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void loop()
+    }
+    void loop()
+    document.addEventListener('visibilitychange', onVisibility)
     return () => {
       alive = false
-      clearInterval(id)
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [program, tick])
 
-  const setSelectedKey = useCallback((k: string) => {
-    setSelectedKeyState(k)
-    lsSet('cp.campaign', k)
-  }, [])
-
-  const selected = useMemo(
-    () => campaigns.find((c) => c.address.toBase58() === selectedKey) ?? campaigns[0] ?? null,
-    [campaigns, selectedKey],
-  )
-
-  const value: DataState = {
-    program,
-    campaigns,
-    outlets,
-    claims,
-    loaded,
-    loading: !loaded && !error,
-    error,
-    refresh,
-    selectedKey: selected?.address.toBase58() ?? null,
-    setSelectedKey,
-    selected,
-  }
+  const value: DataState = { program, config, items, issuers, records, sales, loaded, error, refresh }
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>
 }

@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "TagiFi: genuine goods, paid in person",
+  "short_name": "TagiFi",
+  "description": "Scan an item's NFC chip to check it is genuine or stolen, buy it in person with USDC from your wallet, and see its ownership history on Solana.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0b16",
+  "theme_color": "#181326",
+  "categories": ["utilities", "shopping", "finance"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

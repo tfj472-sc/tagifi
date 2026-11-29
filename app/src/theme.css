@@ -1,0 +1,171 @@
+/*
+ * Frosted-glass theme for the Solana wallet adapter (WalletMultiButton, its dropdown and the wallet modal):
+ * pill buttons, hairline borders, no glow. Colours come from the --halisi-* variables the MUI theme sets on :root
+ * (src/providers/theme.ts), so this file follows the light / dark toggle. `:root` in each selector out-ranks the
+ * adapter's own rules.
+ */
+
+/* First paint, before the theme's own styles load (lowest specificity, so the theme wins once it runs). */
+:where(html) {
+  background-color: #f7f5fc;
+}
+@media (prefers-color-scheme: dark) {
+  :where(html) {
+    background-color: #0e0b16;
+  }
+}
+
+:root .wallet-adapter-button {
+  font-family: var(--halisi-font, inherit);
+  border-radius: 999px;
+}
+
+:root .wallet-adapter-button:not([disabled]):focus-visible {
+  outline: 2px solid var(--halisi-focus, #7236dc);
+  outline-offset: 2px;
+}
+
+/* the header button ("Select Wallet" / the connected address) */
+:root .wallet-adapter-button-trigger {
+  height: 40px;
+  line-height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+  color: #fff;
+  font-weight: 600;
+  background-color: #7236dc;
+  background-image: none;
+  box-shadow: none;
+  transition: filter 150ms ease;
+}
+:root .wallet-adapter-button-trigger:not([disabled]):hover {
+  background-color: #7236dc;
+  filter: brightness(1.1);
+}
+:root .wallet-adapter-button-trigger .wallet-adapter-button-start-icon,
+:root .wallet-adapter-button-trigger .wallet-adapter-button-start-icon img {
+  width: 20px;
+  height: 20px;
+}
+:root .wallet-adapter-button-trigger .wallet-adapter-button-start-icon {
+  margin-right: 8px;
+}
+
+:root .wallet-adapter-button[disabled] {
+  background: var(--halisi-disabled-bg, rgba(22, 18, 31, 0.08));
+  color: var(--halisi-disabled-ink, rgba(22, 18, 31, 0.45));
+  box-shadow: none;
+}
+
+/* connected: Copy address / Change wallet / Disconnect. It sits inside the blurred header, so its own blur has
+   little to work with; the near-opaque background keeps it readable. */
+:root .wallet-adapter-dropdown-list {
+  padding: 6px;
+  grid-row-gap: 2px;
+  font-family: var(--halisi-font, inherit);
+  background: var(--halisi-glass-solid, #fcfbff);
+  -webkit-backdrop-filter: var(--halisi-glass-blur, none);
+  backdrop-filter: var(--halisi-glass-blur, none);
+  border: 1px solid var(--halisi-glass-border, rgba(22, 18, 31, 0.1));
+  border-radius: var(--halisi-radius-menu, 14px);
+  box-shadow: var(--halisi-shadow-lg, 0 16px 48px rgba(30, 16, 60, 0.14));
+}
+:root .wallet-adapter-dropdown-list-item {
+  color: var(--halisi-ink, #16121f);
+  background: transparent;
+  border-radius: 10px;
+  font-family: inherit;
+}
+:root .wallet-adapter-dropdown-list-item:not([disabled]):hover {
+  background-color: var(--halisi-hover, rgba(22, 18, 31, 0.06));
+}
+:root .wallet-adapter-dropdown-list-item:focus-visible {
+  outline: 2px solid var(--halisi-focus, #7236dc);
+  outline-offset: -2px;
+}
+
+/* the "Connect a wallet" modal */
+:root .wallet-adapter-modal {
+  font-family: var(--halisi-font, inherit);
+  background: var(--halisi-overlay, rgba(24, 14, 46, 0.28));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+:root .wallet-adapter-modal-overlay {
+  background: transparent;
+}
+:root .wallet-adapter-modal-wrapper {
+  color: var(--halisi-ink, #16121f);
+  font-family: var(--halisi-font, inherit);
+  background: var(--halisi-glass-strong, rgba(255, 255, 255, 0.8));
+  -webkit-backdrop-filter: var(--halisi-glass-blur, none);
+  backdrop-filter: var(--halisi-glass-blur, none);
+  border: 1px solid var(--halisi-glass-border, rgba(22, 18, 31, 0.1));
+  border-radius: var(--halisi-radius-dialog, 22px);
+  box-shadow: var(--halisi-shadow-lg, 0 16px 48px rgba(30, 16, 60, 0.14));
+}
+:root .wallet-adapter-modal-title {
+  color: var(--halisi-ink, #16121f);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  padding: 56px 40px 32px;
+}
+:root .wallet-adapter-modal-button-close {
+  background: var(--halisi-hover, rgba(22, 18, 31, 0.06));
+}
+:root .wallet-adapter-modal-button-close svg {
+  fill: var(--halisi-ink-2, rgba(22, 18, 31, 0.68));
+}
+:root .wallet-adapter-modal-button-close:hover svg {
+  fill: var(--halisi-ink, #16121f);
+}
+:root .wallet-adapter-modal-button-close:focus-visible {
+  outline: 2px solid var(--halisi-focus, #7236dc);
+  outline-offset: 2px;
+}
+:root .wallet-adapter-modal-list {
+  padding: 0 12px;
+}
+:root .wallet-adapter-modal-list .wallet-adapter-button {
+  color: var(--halisi-ink, #16121f);
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 500;
+}
+:root .wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover {
+  background-color: var(--halisi-hover, rgba(22, 18, 31, 0.06));
+}
+:root .wallet-adapter-modal-list .wallet-adapter-button span {
+  color: var(--halisi-ink-2, rgba(22, 18, 31, 0.68));
+  opacity: 1;
+}
+:root .wallet-adapter-modal-list-more {
+  color: var(--halisi-ink, #16121f);
+  font-family: inherit;
+}
+:root .wallet-adapter-modal-list-more svg,
+:root .wallet-adapter-modal-collapse-button svg {
+  fill: var(--halisi-ink-2, rgba(22, 18, 31, 0.68));
+}
+:root .wallet-adapter-modal-middle-button {
+  color: #fff;
+  background-color: #7236dc;
+  background-image: none;
+  border-radius: 999px;
+}
+
+/* no backdrop-filter, or the user asked for less transparency: near-opaque surfaces */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root .wallet-adapter-modal-wrapper {
+    background: var(--halisi-glass-solid, #fcfbff);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root .wallet-adapter-modal-wrapper,
+  :root .wallet-adapter-dropdown-list {
+    background: var(--halisi-glass-solid, #fcfbff);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
